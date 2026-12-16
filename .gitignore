@@ -15,26 +15,3 @@ desktop.ini
 # Node (also covered by web/.gitignore)
 node_modules/
 
-# Unity (generated)
-games/*/[Ll]ibrary/
-games/*/[Tt]emp/
-games/*/[Oo]bj/
-games/*/[Bb]uild/
-games/*/[Bb]uilds/
-games/*/[Ll]ogs/
-games/*/[Uu]ser[Ss]ettings/
-games/*/[Mm]emoryCaptures/
-games/*/.vs/
-*.csproj
-*.sln
-*.slnx
-*.suo
-*.user
-*.pidb
-*.booproj
-*.svd
-*.pdb
-*.mdb
-*.opendb
-*.VC.db
-crashlytics-buildid.txt
