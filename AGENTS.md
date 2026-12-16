@@ -24,8 +24,22 @@ skills-lock.json          Pinned skill versions. Commit it.
 ## Game: `games/ikea-horror-game/`
 
 - **Unity 6000.7.0f1**, URP 17.7, new **Input System** (`Assets/InputSystem_Actions.inputactions`). Do not use the legacy `Input` class.
-- Put code in `Assets/Scripts/<Feature>/` and editor-only code in `Assets/Scripts/<Feature>/Editor/`. Put prefabs in `Assets/Prefabs/`, materials in `Assets/Materials/` and scenes in `Assets/Scenes/`.
-- When you add, move or rename an asset, always commit its `.meta` file too. Never hand-edit GUIDs.
+- Asset folders (under `Assets/`):
+
+  ```text
+  Scripts/     Core, Player, Rooms, Generation, Furniture, Enemy, Interaction,
+               Lighting, Audio, UI, Data (ScriptableObject types), Utilities, Editor
+  Prefabs/     Rooms, Furniture/{LivingRoom,Bedroom,Kitchen,Shared}, Player, Enemy, Lighting, UI
+  Models/      Furniture, Characters, Environment   (imported .glb/.fbx)
+  Materials/   Environment, Furniture, Characters
+  Textures/    Environment, Furniture, Characters
+  Animations/  Player, Enemy
+  Audio/       Music, SFX, Ambience
+  Data/        RoomTemplates, Furniture   (ScriptableObject .asset instances)
+  Shaders/  VFX/  UI/{Sprites,Fonts}  Scenes/  Settings/ (URP assets)
+  ```
+
+- Put code in `Assets/Scripts/<Feature>/`. Editor-only code goes in `Assets/Scripts/Editor/` or a `<Feature>/Editor/` subfolder.- When you add, move or rename an asset, always commit its `.meta` file too. Never hand-edit GUIDs.
 - Prefer building or modifying scenes and prefabs through C# editor scripts or the Unity Editor. Avoid hand-editing `.unity`/`.prefab` YAML unless the change is trivial.
 - `Library/`, `Temp/`, `Logs/`, `UserSettings/`, `*.csproj` and `*.slnx` are generated and ignored. Never edit or commit them.
 - The Editor is often open on this project (`Temp/UnityLockfile` exists). Batch-mode runs (`Unity.exe -batchmode -projectPath ...`) fail while it is open, so ask the user before relying on them.
