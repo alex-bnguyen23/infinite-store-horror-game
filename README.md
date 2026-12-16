@@ -5,7 +5,7 @@ A first-person horror game inspired by SCP-3008, set inside an endless furniture
 ## Planned Features
 
 - Infinite procedural room generation.
-- Three reusable room templates: living room, bedroom and warehouse.
+- Three reusable room templates: living room, bedroom and kitchen.
 - Randomized furniture placement.
 - Dynamic chunk loading and unloading.
 - Enemy AI and chase mechanics.
@@ -25,16 +25,18 @@ The main project directories are shown below.
 
 ```text
 ikea-horror-game-project/
-├── 2d/
-├── 3d/
 ├── asset/
+│   ├── 2d/              # 2D source art
+│   └── 3d/              # 3D source models (.glb)
+├── docs/                # Design notes and documentation
 ├── games/
-└── web/
+│   └── ikea-horror-game/  # Unity URP project
+└── web/                 # Next.js website
 ```
 
 ## MVP Goals
 
-- [ ] Create 3 modular rooms.
+- [ ] Create 3 modular rooms (living room, bedroom, kitchen).
 - [ ] Create 20 low-poly furniture assets.
 - [ ] Create and animate one enemy character.
 - [ ] Implement first-person controls.
