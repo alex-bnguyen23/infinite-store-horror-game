@@ -71,7 +71,7 @@ MeshRenderer:
   m_Materials:
   - {fileID: 3187221798020242887, guid: e50f85d49b45dfe4993226c1aecf8393, type: 3}
   - {fileID: -3155047780354543793, guid: e50f85d49b45dfe4993226c1aecf8393, type: 3}
-  - {fileID: 2100000, guid: d0f92a9e1b6416647b88aa51c9bc0ba2, type: 2}
+  - {fileID: 2100000, guid: d5e369306313ca34890a06c36e2da888, type: 2}
   - {fileID: -223500104426690445, guid: e50f85d49b45dfe4993226c1aecf8393, type: 3}
   m_StaticBatchInfo:
     firstSubMesh: 0
@@ -124,7 +124,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::InfiniteStore.CeilingFixture
   meshRenderer: {fileID: 2263401026317066540}
   glassSlot: 2
-  litGlass: {fileID: 2100000, guid: d5e369306313ca34890a06c36e2da888, type: 2}
+  darkGlass: {fileID: 2100000, guid: d0f92a9e1b6416647b88aa51c9bc0ba2, type: 2}
   power: {fileID: 6208905646828355129}
 --- !u!1 &8038575778118125359
 GameObject:
