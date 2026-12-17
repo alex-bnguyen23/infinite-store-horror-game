@@ -20,7 +20,7 @@ namespace InfiniteStore
         // How close the employee ends up in your face during the catch (the catch itself still starts at CatchRange).
         public const float GrabDistance = 0.5f;
 
-        enum State { Idle, Patrol, Notice, Chase, Investigate, Search, Catch }
+        public enum State { Idle, Patrol, Notice, Chase, Investigate, Search, Catch }
 
         [SerializeField] float viewAngle = 120f;
         [Tooltip("Vision cone while chasing. Wide enough to keep you in view on a straight run, narrow enough that cutting around a corner or tall furniture breaks sight.")]
@@ -46,6 +46,10 @@ namespace InfiniteStore
         public bool IsHunting => state == State.Notice || state == State.Chase || state == State.Catch;
         public Vector3 HeadPosition => transform.position + Vector3.up * EyeHeight;
         public string StateName => state.ToString();
+        public State CurrentState => state;
+
+        // Fired on every state change (audio listens for notice, chase and search).
+        public event System.Action<State> StateEntered;
 
         void Awake()
         {
@@ -204,6 +208,7 @@ namespace InfiniteStore
                     agent.SetDestination(searchCentre);
                     break;
             }
+            StateEntered?.Invoke(next);
         }
 
         public void BeginCatch()

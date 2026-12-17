@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.IO;
+using System.Linq;
 using InfiniteStore;
 using UnityEditor;
 using UnityEditor.SceneManagement;
@@ -15,6 +16,7 @@ using Unity.Scripting.LifecycleManagement;
 // Generates everything the playable scene needs, so it can be rebuilt at any time:
 //  - one combined mesh + prefab per store model (one renderer instead of 8-60 per piece)
 //  - environment materials, the furniture catalog, the employee agent prefab, a post-processing profile
+//  - the audio library (clips from Assets/Audio, which are copied from asset/music/)
 //  - Assets/Scenes/Store.unity, set as the first scene in the build
 [NoAutoStaticsCleanup]
 public static class StoreSceneBuilder
@@ -30,6 +32,8 @@ public static class StoreSceneBuilder
     const string PlayerModelPrefab = "Assets/Prefabs/Player/Player.prefab";
     const string ProfilePath = "Assets/Settings/StoreVolumeProfile.asset";
     const string ScenePath = "Assets/Scenes/Store.unity";
+    const string AudioDir = "Assets/Audio";
+    const string AudioLibraryPath = "Assets/Data/Audio/AudioLibrary.asset";
 
     static readonly HashSet<string> AccentNames = new HashSet<string> { "Lagoon", "Sea glass", "Sage", "Amber" };
 
@@ -86,13 +90,14 @@ public static class StoreSceneBuilder
             if (open.isDirty && !string.IsNullOrEmpty(open.path)) EditorSceneManager.SaveScene(open);
         }
 
-        foreach (var dir in new[] { MeshDir, PrefabDir + "/LivingRoom", PrefabDir + "/Bedroom", PrefabDir + "/Kitchen", PrefabDir + "/Shared", ShellDir, MaterialDir, Path.GetDirectoryName(CatalogPath).Replace('\\', '/') })
+        foreach (var dir in new[] { MeshDir, PrefabDir + "/LivingRoom", PrefabDir + "/Bedroom", PrefabDir + "/Kitchen", PrefabDir + "/Shared", ShellDir, MaterialDir, Path.GetDirectoryName(CatalogPath).Replace('\\', '/'), Path.GetDirectoryName(AudioLibraryPath).Replace('\\', '/') })
             EnsureFolder(dir);
 
         var mats = BuildMaterials();
         var catalog = BuildCatalog(mats);
         var employee = BuildEmployeeAgent();
         var profile = BuildVolumeProfile();
+        BuildAudioLibrary();
         AssetDatabase.SaveAssets();
 
         BuildScene(catalog, employee, profile);
@@ -351,6 +356,7 @@ public static class StoreSceneBuilder
         agent.speed = EmployeeAI.PatrolSpeed;
         agent.stoppingDistance = 0.4f;
         root.AddComponent<EmployeeAI>();
+        root.AddComponent<EmployeeAudio>();
 
         var modelPrefab = AssetDatabase.LoadAssetAtPath<GameObject>(EmployeeModelPrefab);
         var model = (GameObject)PrefabUtility.InstantiatePrefab(modelPrefab, root.transform);
@@ -362,6 +368,79 @@ public static class StoreSceneBuilder
         var prefab = PrefabUtility.SaveAsPrefabAsset(root, EmployeeAgentPath);
         Object.DestroyImmediate(root);
         return prefab.GetComponent<EmployeeAI>();
+    }
+
+    // ---------- audio ----------
+
+    static AudioLibrary BuildAudioLibrary()
+    {
+        var lib = AssetDatabase.LoadAssetAtPath<AudioLibrary>(AudioLibraryPath);
+        if (lib == null)
+        {
+            lib = ScriptableObject.CreateInstance<AudioLibrary>();
+            AssetDatabase.CreateAsset(lib, AudioLibraryPath);
+        }
+
+        lib.titleLoop = Clip("Music/ClosingTime_Loop");
+        lib.threatLoop = Clip("Music/Threat_Loop");
+        lib.pursuitLoop = Clip("Music/Pursuit_Loop");
+        lib.panicLoop = Clip("Music/Panic_Loop");
+        lib.endOfShift = Clip("Music/EndOfShift");
+
+        lib.afterHoursLoop = Clip("Ambience/AfterHours_Loop");
+        lib.fluorescentLoops = Clips("Ambience", "Fluorescent_");
+        lib.starterFlickers = Clips("Ambience", "StarterFlicker_");
+        lib.distantNoises = Clips("Ambience", "CartRattle_").Concat(Clips("Ambience", "FurnitureDrag_")).ToArray();
+        lib.announcements = Clips("Ambience/PA", "");
+
+        lib.walkSteps = Clips("SFX/Player", "Walk_");
+        lib.sprintSteps = Clips("SFX/Player", "Sprint_");
+        lib.crouchSteps = Clips("SFX/Player", "Crouch_");
+        lib.gasps = Clips("SFX/Player", "Gasp_");
+        lib.windedLoop = Clip("SFX/Player/Winded_Loop");
+        lib.exhaustedLoop = Clip("SFX/Player/Exhausted_Loop");
+        lib.heartbeatLoop = Clip("SFX/Player/Heartbeat_Loop");
+
+        lib.patrolSteps = Clips("SFX/Employee", "Patrol_");
+        lib.chaseSteps = Clips("SFX/Employee", "Chase_");
+        lib.notice = Clip("SFX/Employee/Notice");
+        lib.grabRush = Clip("SFX/Employee/GrabRush");
+        lib.catchImpact = Clip("SFX/Employee/CatchImpact");
+        lib.lineStillHere = Clip("SFX/Employee/StillHere");
+        lib.lineStopRunning = Clip("SFX/Employee/StopRunning");
+        lib.lineStoreClosed = Clip("SFX/Employee/StoreClosed");
+
+        lib.focus = Clip("SFX/UI/Focus");
+        lib.confirm = Clip("SFX/UI/Confirm");
+        lib.pause = Clip("SFX/UI/Pause");
+        lib.resume = Clip("SFX/UI/Resume");
+        lib.receiptPrint = Clip("SFX/UI/ReceiptPrint");
+        lib.newBest = Clip("SFX/UI/NewBest");
+
+        EditorUtility.SetDirty(lib);
+        return lib;
+    }
+
+    static AudioClip Clip(string relativePath)
+    {
+        string path = $"{AudioDir}/{relativePath}.wav";
+        var clip = AssetDatabase.LoadAssetAtPath<AudioClip>(path);
+        if (clip == null) Debug.LogError("Infinite Store: missing audio clip " + path);
+        return clip;
+    }
+
+    // Every clip directly in the folder whose name starts with the prefix, in name order.
+    static AudioClip[] Clips(string folder, string prefix)
+    {
+        string dir = $"{AudioDir}/{folder}";
+        var clips = AssetDatabase.FindAssets("t:AudioClip", new[] { dir })
+            .Select(guid => AssetDatabase.GUIDToAssetPath(guid))
+            .Where(p => Path.GetDirectoryName(p).Replace('\\', '/') == dir && Path.GetFileName(p).StartsWith(prefix))
+            .OrderBy(p => p, System.StringComparer.Ordinal)
+            .Select(p => AssetDatabase.LoadAssetAtPath<AudioClip>(p))
+            .ToArray();
+        if (clips.Length == 0) Debug.LogError($"Infinite Store: no audio clips in {dir} starting with '{prefix}'");
+        return clips;
     }
 
     // ---------- post-processing ----------
@@ -409,6 +488,7 @@ public static class StoreSceneBuilder
         catalog = AssetDatabase.LoadAssetAtPath<FurnitureCatalog>(CatalogPath);
         employee = AssetDatabase.LoadAssetAtPath<GameObject>(EmployeeAgentPath).GetComponent<EmployeeAI>();
         profile = AssetDatabase.LoadAssetAtPath<VolumeProfile>(ProfilePath);
+        var audioLibrary = AssetDatabase.LoadAssetAtPath<AudioLibrary>(AudioLibraryPath);
 
         RenderSettings.skybox = null;
         RenderSettings.ambientMode = AmbientMode.Flat;
@@ -475,6 +555,7 @@ public static class StoreSceneBuilder
         game.AddComponent<GameInput>();
         var manager = game.AddComponent<GameManager>();
         var ui = game.AddComponent<GameUI>();
+        var gameAudio = game.AddComponent<GameAudio>();
         SetRefs(manager, ("player", controller), ("playerCamera", cam));
         SetRefs(ui, ("game", manager));
 
@@ -488,6 +569,7 @@ public static class StoreSceneBuilder
         SetRefs(baker, ("store", store));
         SetRefs(director, ("employeePrefab", employee), ("player", controller), ("store", store), ("navMesh", baker));
         SetRefs(budget, ("player", player.transform));
+        SetRefs(gameAudio, ("library", audioLibrary), ("game", manager), ("director", director));
 
         var volumeGo = new GameObject("Global Volume");
         var volume = volumeGo.AddComponent<Volume>();

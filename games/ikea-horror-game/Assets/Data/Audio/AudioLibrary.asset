@@ -1,0 +1,88 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f92b39eb260e1bf43a4442b5d922b4f1, type: 3}
+  m_Name: AudioLibrary
+  m_EditorClassIdentifier: Assembly-CSharp::InfiniteStore.AudioLibrary
+  titleLoop: {fileID: 8300000, guid: a204a576706fc694595313c790eb5a61, type: 3}
+  threatLoop: {fileID: 8300000, guid: 067a69ff8d9eba24eb09f51ba3c9b622, type: 3}
+  pursuitLoop: {fileID: 8300000, guid: c251ddfe7640a784a84c1cb84172d9c2, type: 3}
+  panicLoop: {fileID: 8300000, guid: da6ec2849f804ca459afddfac88854b9, type: 3}
+  endOfShift: {fileID: 8300000, guid: 853464bb3545adf4fa267213dd55c1d6, type: 3}
+  afterHoursLoop: {fileID: 8300000, guid: 542a51fdb0e9bd646833fe641df07bb1, type: 3}
+  fluorescentLoops:
+  - {fileID: 8300000, guid: 0e2c7ccc7ef2e55449d3de6ae2843e97, type: 3}
+  - {fileID: 8300000, guid: 185d75d6700ca364ab8d7b17a4f4c734, type: 3}
+  starterFlickers:
+  - {fileID: 8300000, guid: 0eedc3ad7e36f0a4c96f102833ab6d10, type: 3}
+  - {fileID: 8300000, guid: 2f12f9ce24718a2439c0b3f838a88cee, type: 3}
+  - {fileID: 8300000, guid: beb138704c22ebc419d2be645ce4cb22, type: 3}
+  distantNoises:
+  - {fileID: 8300000, guid: 8edbb2917bb07d44fa020e604910113e, type: 3}
+  - {fileID: 8300000, guid: 62d587b14df77b04ab0aea3300ae6811, type: 3}
+  - {fileID: 8300000, guid: ca62bb6dddf398c4b83003e8d2c07236, type: 3}
+  - {fileID: 8300000, guid: b5a6f67b4784fc246bcfc41e53e7ec38, type: 3}
+  - {fileID: 8300000, guid: 0fe777b50b029974781f3212dc1d2baf, type: 3}
+  - {fileID: 8300000, guid: 73d03b7e792e66a488298bf23352743d, type: 3}
+  announcements:
+  - {fileID: 8300000, guid: 5922878e2d1c4e94d9ed3e2aabbf4f30, type: 3}
+  - {fileID: 8300000, guid: 4fa965f1b308f1a4fa88f1e3e6407496, type: 3}
+  - {fileID: 8300000, guid: 1601d3d1b351ccc44a99be0acaf994a2, type: 3}
+  - {fileID: 8300000, guid: 39ed73ffd738a5946b2c6b5e297b48df, type: 3}
+  walkSteps:
+  - {fileID: 8300000, guid: 34a25ebf6c2d1fa4dbfe427ab6d48674, type: 3}
+  - {fileID: 8300000, guid: 8c6e0d2403cd5164985d34c05475ba49, type: 3}
+  - {fileID: 8300000, guid: 00e40f70dcc20af4c9c2175d4fd74deb, type: 3}
+  - {fileID: 8300000, guid: 9ecab70a94c37f04e85daf850633ca57, type: 3}
+  - {fileID: 8300000, guid: 9fc164cd59d22fc4a8b2ed7ae15e83fa, type: 3}
+  sprintSteps:
+  - {fileID: 8300000, guid: 8944eb63421cbff4a9843e254f9f89ae, type: 3}
+  - {fileID: 8300000, guid: 01edfb7ff86000a4a98aa28deb232f00, type: 3}
+  - {fileID: 8300000, guid: b2d2d06d616941140b5046387e1ec558, type: 3}
+  - {fileID: 8300000, guid: 1bb391050f9aaa64ab97203716668c08, type: 3}
+  - {fileID: 8300000, guid: ef620962dfa78d047b17d4d8a3090d46, type: 3}
+  crouchSteps:
+  - {fileID: 8300000, guid: bb029f67ae8fa544e9f2fc3214ba0672, type: 3}
+  - {fileID: 8300000, guid: 3aca1d301cdd2f947a1a371bc0327a34, type: 3}
+  - {fileID: 8300000, guid: 93219632c3424a7468cd78bf026112a2, type: 3}
+  - {fileID: 8300000, guid: 16cb7e0bd5590cf40a913545de3c8315, type: 3}
+  - {fileID: 8300000, guid: 4af04cd0a2e633240905524aef8b3d8e, type: 3}
+  gasps:
+  - {fileID: 8300000, guid: 8c16d6c93acff014aad70b48ca1c1133, type: 3}
+  - {fileID: 8300000, guid: 1c974ffc3a7530949825d3ead7c62905, type: 3}
+  - {fileID: 8300000, guid: e718ab41966fe384185db2bb849f250c, type: 3}
+  windedLoop: {fileID: 8300000, guid: 89fbb617d19edf84da238df391cd550c, type: 3}
+  exhaustedLoop: {fileID: 8300000, guid: de1db9cdc8cc77b439dad0aa90b6396b, type: 3}
+  heartbeatLoop: {fileID: 8300000, guid: bee36f14bc09b3749b53989661e1f45b, type: 3}
+  patrolSteps:
+  - {fileID: 8300000, guid: 33b86678407869447a033762464ad579, type: 3}
+  - {fileID: 8300000, guid: 848e2c1bdeede344d93db7a36f03ef5b, type: 3}
+  - {fileID: 8300000, guid: c3b7e6d654d9f414c86dcaadd9d2b4da, type: 3}
+  - {fileID: 8300000, guid: ef3506572e1486c4eb13918760bcac57, type: 3}
+  - {fileID: 8300000, guid: dfd99834803eb92498475482208c40c8, type: 3}
+  chaseSteps:
+  - {fileID: 8300000, guid: a9453969fdaf3f3448131ce90a4e85b3, type: 3}
+  - {fileID: 8300000, guid: e19640ec10212a84ebe8bba492e5146b, type: 3}
+  - {fileID: 8300000, guid: f2bc9ace294c2e14d91c3bad4f0da10d, type: 3}
+  - {fileID: 8300000, guid: 5c888764d4d320c4b88d693cdb3ed97c, type: 3}
+  - {fileID: 8300000, guid: 691d7ed0a7a290949a0f7353af1f7f24, type: 3}
+  notice: {fileID: 8300000, guid: aca5f031d3398d9489ffd857cac6787a, type: 3}
+  grabRush: {fileID: 8300000, guid: c926bf3774a25cd49947b6824a160dba, type: 3}
+  catchImpact: {fileID: 8300000, guid: 4222f98182ae64f46951d48312fe3efd, type: 3}
+  lineStillHere: {fileID: 8300000, guid: e80fa9e0f1c774b47bbd2e70f387c611, type: 3}
+  lineStopRunning: {fileID: 8300000, guid: 80649fcde8d0335459ffa96e34233445, type: 3}
+  lineStoreClosed: {fileID: 8300000, guid: 93a9dbb77f7792f4298bc790dd2f2a4b, type: 3}
+  focus: {fileID: 8300000, guid: b3f10257351c5294d899cd619ec25671, type: 3}
+  confirm: {fileID: 8300000, guid: 7fcb580a6ed90934792d265de70bd7d0, type: 3}
+  pause: {fileID: 8300000, guid: 50a2528efe2e64e429200743de79205c, type: 3}
+  resume: {fileID: 8300000, guid: 99a081c521a87c142ac9696a43c283f8, type: 3}
+  receiptPrint: {fileID: 8300000, guid: 8acbf1cc81b91824da1460c6a544b1cb, type: 3}
+  newBest: {fileID: 8300000, guid: 4d6ab6accbf22594b9f0c4c418835a3b, type: 3}

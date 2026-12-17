@@ -231,6 +231,7 @@ namespace InfiniteStore
             colors.pressedColor = new Color(0.65f, 0.65f, 0.65f);
             button.colors = colors;
             button.onClick.AddListener(onClick);
+            go.AddComponent<ButtonSound>().confirmOnClick = onClick != (UnityEngine.Events.UnityAction)game.Resume;
             var label = Label(go.transform, text, 30, TextAnchor.MiddleCenter, textColor);
             Stretch(label.rectTransform);
             return go;

@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 6148776307417626447}
   - component: {fileID: 5118366120336433876}
   - component: {fileID: 3643652427148877505}
+  - component: {fileID: 118239744663031778}
   m_Layer: 2
   m_Name: EmployeeAgent
   m_TagString: Untagged
@@ -69,9 +70,27 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::InfiniteStore.EmployeeAI
   viewAngle: 120
+  chaseViewAngle: 160
   sightBlockers:
     serializedVersion: 2
     m_Bits: 1
+--- !u!114 &118239744663031778
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2433655781379311173}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2e73990defc38cd44bab606037b0fad0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::InfiniteStore.EmployeeAudio
+  stepMinDistance: 1.5
+  stepMaxDistance: 25
+  lineOnChase: 0.35
+  lineOnSearch: 0.5
+  lineOnPatrol: 0.08
 --- !u!1001 &5596775874554070784
 PrefabInstance:
   m_ObjectHideFlags: 0

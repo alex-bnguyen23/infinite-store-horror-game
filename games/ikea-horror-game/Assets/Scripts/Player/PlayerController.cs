@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 namespace InfiniteStore
@@ -50,6 +51,10 @@ namespace InfiniteStore
         float eyeHeight;
         float bobPhase, bobWeight;
         float shake;
+        float stepDistance;
+
+        // One footstep, fired by distance travelled (audio picks the clip from IsSprinting / IsCrouching).
+        public event Action Footstep;
 
         public bool InputEnabled { get; set; }
         public float Stamina01 { get; private set; } = 1f;
@@ -135,10 +140,29 @@ namespace InfiniteStore
             Speed = actual.magnitude;
 
             transform.rotation = Quaternion.Euler(0f, yaw, 0f);
+            UpdateSteps(dt);
             UpdateCrouch(dt);
             UpdateCamera(dt);
 
             if (bodyAnimation != null) bodyAnimation.SetMovement(Speed, IsCrouching);
+        }
+
+        void UpdateSteps(float dt)
+        {
+            if (Speed < 0.4f || !controller.isGrounded)
+            {
+                // Half a stride already "taken", so the first step lands soon after you start moving.
+                stepDistance = 0.5f;
+                return;
+            }
+            // Longer strides when faster: about 1.7 steps/s crouching, 2.4 walking, 3 sprinting.
+            float stride = Mathf.Lerp(0.9f, 2f, Mathf.InverseLerp(CrouchSpeed, SprintSpeed, Speed));
+            stepDistance += Speed * dt / stride;
+            if (stepDistance >= 1f)
+            {
+                stepDistance -= 1f;
+                Footstep?.Invoke();
+            }
         }
 
         void UpdateCrouch(float dt)
@@ -166,7 +190,7 @@ namespace InfiniteStore
             cameraPivot.localRotation = Quaternion.Euler(pitch, 0f, 0f);
 
             shake = Mathf.MoveTowards(shake, 0f, dt * 1.5f);
-            Vector3 shakeOffset = shake > 0f ? Random.insideUnitSphere * (shake * 0.05f) : Vector3.zero;
+            Vector3 shakeOffset = shake > 0f ? UnityEngine.Random.insideUnitSphere * (shake * 0.05f) : Vector3.zero;
             cameraTransform.localPosition = new Vector3(bobX, bobY, 0f) + shakeOffset;
         }
 
