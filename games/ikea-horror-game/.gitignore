@@ -38,6 +38,8 @@
 *.mdb.meta
 
 # Builds
+# Burst output from WebGL builds (the build itself goes to web/public/unity-build)
+/[Dd]ata/[Pp]lugins/lib_burst_generated*
 *.apk
 *.aab
 *.unitypackage

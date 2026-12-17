@@ -50,6 +50,10 @@ namespace InfiniteStore
         public AudioClip receiptPrint;
         public AudioClip newBest;
 
+        // In a web build clips decode in the background, and reading length before that logs a warning.
+        public static float Length(AudioClip clip, float fallback) =>
+            clip != null && clip.loadState == AudioDataLoadState.Loaded ? clip.length : fallback;
+
         // Random pick that never repeats the previous one.
         public static AudioClip Pick(AudioClip[] clips, ref int last)
         {

@@ -215,7 +215,7 @@ namespace InfiniteStore
                     nextAnnouncement = Time.time + Random.Range(announcementInterval.x, announcementInterval.y);
                     var clip = AudioLibrary.Pick(library.announcements, ref lastAnnouncement);
                     PlayAround(announcer, clip, 12f, 16f, 2.8f, ambienceVolume);
-                    lineFreeAt = Time.time + clip.length + 4f;
+                    lineFreeAt = Time.time + AudioLibrary.Length(clip, 12f) + 4f;
                 }
             }
         }
@@ -288,7 +288,7 @@ namespace InfiniteStore
         public bool TryClaimLine(AudioClip line)
         {
             if (line == null || Time.time < lineFreeAt || announcer.isPlaying) return false;
-            speechUntil = Time.time + line.length;
+            speechUntil = Time.time + AudioLibrary.Length(line, 5f);
             lineFreeAt = speechUntil + 10f;
             return true;
         }
@@ -304,7 +304,7 @@ namespace InfiniteStore
             s.spatialBlend = 0f;
             s.ignoreListenerPause = true;
             s.PlayOneShot(library.confirm, effectsVolume);
-            Destroy(go, library.confirm.length + 0.1f);
+            Destroy(go, AudioLibrary.Length(library.confirm, 0.3f) + 0.1f);
         }
 
         // ---------- helpers ----------

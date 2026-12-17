@@ -56,7 +56,8 @@ namespace InfiniteStore
             var loops = audio.Library.fluorescentLoops;
             hum.clip = loops[Mathf.Abs(Mathf.FloorToInt(phase * 7f)) % loops.Length];
             hum.volume = 0.6f * audio.AmbienceVolume;
-            hum.time = Random.Range(0f, hum.clip.length * 0.9f); // neighbouring hums never phase together
+            // Neighbouring hums never phase together (skipped while a web build is still decoding the clip).
+            if (hum.clip.loadState == AudioDataLoadState.Loaded) hum.time = Random.Range(0f, hum.clip.length * 0.9f);
             hum.Play();
         }
 

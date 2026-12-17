@@ -37,6 +37,15 @@ namespace InfiniteStore
         [SerializeField] float sprintSeconds = 8f;
         [SerializeField] float refillSeconds = 10f;
 
+        [Header("Light")]
+        [Tooltip("Surfaces closer than this start dimming your light, so a wardrobe in your face isn't blown out.")]
+        [SerializeField] float nearDimDistance = 2.5f;
+        [Tooltip("Light level with a surface right in front of you (1 = no dimming).")]
+        [SerializeField, Range(0.02f, 1f)] float nearMinScale = 0.12f;
+        [Tooltip("How sharply it dims as you close in. 2 would exactly cancel the light's falloff; lower keeps near things a bit brighter.")]
+        [SerializeField, Range(1f, 2f)] float nearDimCurve = 1.6f;
+        [SerializeField] LayerMask lightBlockers = 1; // Default: floor, furniture, pillars, partitions
+
         [Header("Head bob")]
         [SerializeField] float bobAmplitude = 0.035f;
         [SerializeField] float bobStepsPerMetre = 0.55f;
@@ -45,6 +54,8 @@ namespace InfiniteStore
         PlayerAnimation bodyAnimation;
         Light ownLight;
         float ownLightIntensity;
+        float lightScale = 1f;     // set by the death sequence
+        float proximityScale = 1f; // from how close the nearest surface in view is
         Vector3 horizontalVelocity;
         float verticalVelocity;
         float yaw, pitch;
@@ -143,6 +154,7 @@ namespace InfiniteStore
             UpdateSteps(dt);
             UpdateCrouch(dt);
             UpdateCamera(dt);
+            UpdateLight(dt);
 
             if (bodyAnimation != null) bodyAnimation.SetMovement(Speed, IsCrouching);
         }
@@ -194,6 +206,40 @@ namespace InfiniteStore
             cameraTransform.localPosition = new Vector3(bobX, bobY, 0f) + shakeOffset;
         }
 
+        // A point light's brightness rises with the inverse square of distance, so anything close in front of you
+        // blows out. Look for the nearest surface around the view centre and dim to keep it readable.
+        void UpdateLight(float dt)
+        {
+            if (ownLight == null) return;
+            Vector3 origin = cameraTransform.position;
+            Quaternion view = cameraTransform.rotation;
+            float nearest = nearDimDistance;
+            for (int i = 0; i < LightProbeDirections.Length; i++)
+            {
+                if (Physics.Raycast(origin, view * LightProbeDirections[i], out var hit, nearDimDistance, lightBlockers, QueryTriggerInteraction.Ignore))
+                    nearest = Mathf.Min(nearest, hit.distance * LightProbeWeights[i]);
+            }
+            float target = Mathf.Max(nearMinScale, Mathf.Pow(nearest / nearDimDistance, nearDimCurve));
+            // Dim quickly when something looms up, brighten back more gently, like eyes adjusting.
+            proximityScale = Mathf.MoveTowards(proximityScale, target, (target < proximityScale ? 6f : 2f) * dt);
+            ownLight.intensity = ownLightIntensity * lightScale * proximityScale;
+        }
+
+        // The centre of the view, a ring 20° out, and 40° to each side for furniture right beside you at the screen edges.
+        readonly Vector3[] LightProbeDirections =
+        {
+            Vector3.forward,
+            Quaternion.Euler(0f, 20f, 0f) * Vector3.forward,
+            Quaternion.Euler(0f, -20f, 0f) * Vector3.forward,
+            Quaternion.Euler(20f, 0f, 0f) * Vector3.forward,
+            Quaternion.Euler(-20f, 0f, 0f) * Vector3.forward,
+            Quaternion.Euler(0f, 40f, 0f) * Vector3.forward,
+            Quaternion.Euler(0f, -40f, 0f) * Vector3.forward,
+        };
+
+        // Side hits count as a bit farther: they sit at the screen edge and catch the light at more of an angle.
+        readonly float[] LightProbeWeights = { 1f, 1f, 1f, 1f, 1f, 1.25f, 1.25f };
+
         // Death sequence: turn the view toward a point (the employee's face).
         public void LookTowards(Vector3 point, float t)
         {
@@ -211,7 +257,8 @@ namespace InfiniteStore
         // 1 = normal. The death sequence dims it so a face half a metre away isn't blown out.
         public void SetLightScale(float scale)
         {
-            if (ownLight != null) ownLight.intensity = ownLightIntensity * scale;
+            lightScale = scale;
+            if (ownLight != null) ownLight.intensity = ownLightIntensity * lightScale * proximityScale;
         }
 
         public void PlayCaught()
