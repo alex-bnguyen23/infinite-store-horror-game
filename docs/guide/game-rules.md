@@ -6,7 +6,7 @@ This guide explains how a game of **Infinite Store** plays: the world, the goal,
 
 ## 1. Premise
 
-You wake up inside a furniture store after closing time. Most of the lights are off, and the showrooms repeat forever in every direction. There is no way out. The store's faceless employees are still on shift, and they are hunting you. **Keep running and stay alive as long as you can.**
+You wake up inside a furniture store just as it closes. The lights are still on, but each time the hunt gets harder another bank of them shuts off, until only a few emergency lights are left. The showrooms repeat forever in every direction. There is no way out. The store's faceless employees are still on shift, and they are hunting you. **Keep running and stay alive as long as you can.**
 
 ## 2. The world
 
@@ -21,7 +21,7 @@ You wake up inside a furniture store after closing time. Most of the lights are 
 | Showrooms load and unload out of sight, so you never see them appear or vanish. | Decided |
 | The showrooms **within 2 cells of yours** are always loaded (a 5 × 5 block, at least 24 m in every direction). That is more than the employees' sight range (16 m at most) and the spawn distance (18 m at most), so an employee always has floor under it. | Decided |
 | A showroom unloads once it is **more than 3 cells away**. The gap between the load and unload distances stops showrooms from reloading when you walk back and forth along an edge. | Decided |
-| Each showroom is marked by its own floor material, a rug, its furniture grouping and the ceiling light fixtures above it. Most fixtures are dark. Only a few run on emergency power (see Lighting and fog). | Decided |
+| Each showroom is marked by its own floor material, a rug, its furniture grouping and the ceiling light fixtures above it. After lights out, most fixtures are dark. Only a few run on emergency power (see Lighting and fog). | Decided |
 | Pillars and tall furniture (wardrobes, bookshelves, shelving) break up sightlines. An occasional **low partition** (about waist height) blocks an employee's view only while you crouch behind it. | Decided |
 | About **one showroom in three** has a low partition, 2–3 m long. A showroom never has more than two, and a partition never blocks a walking lane. Partitions are spread out on purpose, so crouching behind one is a lucky escape, not a safe place to wait. | Decided |
 | **Decorative wall panels** stand alone inside some showrooms, like display backdrops. They are short (one or two panels wide), never close off a showroom, never touch another panel to form a corner or dead end, and always leave room to walk around them. Like pillars, they block movement and line of sight. | Decided |
@@ -34,12 +34,26 @@ You wake up inside a furniture store after closing time. Most of the lights are 
 
 | Rule | Status |
 | --- | --- |
-| The main lights are off. A few ceiling lights run on emergency power: dim, and some of them flicker. | Decided |
+| After lights out (see below), the main lights are off. A few ceiling lights run on emergency power: dim, and some of them flicker. | Decided |
 | Only about one showroom in four has a lit emergency light. To keep the game fast in WebGL, at most 4 of them cast real light at once (the ones nearest you). The rest only glow. | Decided |
 | **A soft light always surrounds you** and lights a small area around you. You can't turn it off, and you don't need a flashlight or batteries. | Decided |
 | The light around you reaches about 6–8 m. Beyond it the fog is thick and dark, and you can make out shapes up to your current visible distance: 12 m at the start of a run, shrinking to 8 m (see the difficulty table). | Decided |
 
 The game uses plain distance fog, not volumetric smoke, because volumetric effects are too expensive in WebGL.
+
+### Lights out
+
+| Rule | Status |
+| --- | --- |
+| **Every run starts with the store fully lit.** **Every ceiling fixture is on and works like an emergency light** (it glows, hums and lights the floor around it), the showrooms are bright and the fog is a pale haze, not darkness. The title screen shows the store lit too. | Decided |
+| **The lights stay on for the whole first minute**, then one bank shuts off **each time the hunt gets harder**: at 1:00, 3:00, 5:00 and 8:00 (see the difficulty table), so there are **4 banks**. The last bank goes off at **8:00**. The store is never fully dark. **The final state is the current lighting, unchanged**: from 8:00 on, the ambient light, fog color, emergency lights and your own light are exactly what the game uses today. The main lights are off, about one showroom in four still has a lit emergency light (some flicker), and the soft light around you stays on. The main lights never come back. | Decided |
+| Each fixture belongs to one bank, picked from the run's seed, so the banks are scattered across the store, not one area at a time. Each bank that goes off makes the whole store darker by one step. | Decided |
+| Each bank shuts off with a loud **clunk**, like a breaker switching off somewhere in the store. The fixtures in that bank go dark at once, with no fade. | Decided |
+| Lights out only turns off the main lights. The emergency lights are not in any bank: they stay on through the whole run, exactly as they work now, and after 8:00 they are the only fixtures still lit. | Decided |
+| Lights out changes only how bright the store looks. Your visible distance and the employees' sight range stay exactly as the other rules set them. Main lights that are still on share the **4-light limit** with the emergency lights: the 4 nearest lit fixtures of either kind cast real light, and the rest only glow. Store-wide ambient light adds the rest of the brightness. | Decided |
+| The lights-out timer follows your survival time, so it stops while the game is paused. | Decided |
+
+Every step up in difficulty comes with a bank of lights going out, so you can see and hear the hunt getting harder. By 8:00, when the late game starts, the store is down to its emergency lights.
 
 ## 3. Your goal: run and survive
 

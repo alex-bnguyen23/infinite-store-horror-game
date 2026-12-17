@@ -186,7 +186,8 @@ namespace InfiniteStore
                 }
             }
 
-            // Ceiling fixtures: mostly dark, one in four showrooms has one on emergency power.
+            // Ceiling fixtures: one in four showrooms has one on emergency power. The rest are main lights,
+            // lit at the start of a run until StoreLights switches their bank off.
             int litQuadrant = rng.Chance(emergencyLightChance) ? rng.Range(0, 4) : -1;
             for (int q = 0; q < 4; q++)
             {
@@ -200,7 +201,8 @@ namespace InfiniteStore
                 }
                 else
                 {
-                    SpawnEntry(s, FurnitureId.CeilingLight, pos, yaw, ref rng);
+                    var fixture = SpawnEntry(s, FurnitureId.CeilingLight, pos, yaw, ref rng);
+                    if (fixture.TryGetComponent(out CeilingFixture main)) main.Configure(BankRoll(s.Cell, q));
                 }
             }
 
@@ -213,6 +215,10 @@ namespace InfiniteStore
                 SpawnEntry(s, FurnitureId.ExitSign, pos, alongZ ? 0f : 90f, ref rng);
             }
         }
+
+        // Its own hash, not the showroom's rng, so lights out doesn't change any layout.
+        float BankRoll(Vector2Int cell, int q) =>
+            (Rng.Hash(seed ^ 0x4C696768, cell.x * 2 + (q & 1), cell.y * 2 + (q >> 1)) & 0xFFFFFF) / 16777216f;
 
         static Vector3 QuadrantCenter(int q) =>
             new Vector3((q & 1) == 0 ? -QuadrantOffset : QuadrantOffset, 0f, (q & 2) == 0 ? -QuadrantOffset : QuadrantOffset);

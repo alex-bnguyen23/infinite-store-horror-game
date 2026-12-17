@@ -1,10 +1,10 @@
 # Infinite Store audio
 
-The 64 source WAVs use 44.1 kHz, 16-bit PCM. The [index](index.csv) lists durations, channel counts, loop settings, estimated intersample peaks and RMS levels. Only files ending in `_Loop` are designed to repeat.
+The 65 source WAVs use 16-bit PCM at 44.1 kHz, except LightBankOff at 48 kHz. The [index](index.csv) lists durations, channel counts, loop settings, estimated intersample peaks and RMS levels. Only files ending in `_Loop` are designed to repeat.
 
 | Folder | Files | Playback |
 | --- | ---: | --- |
-| Ambience | 12 | Play AfterHours in stereo. Place mono hums and flickers at lights. Trigger a distant cart or furniture drag occasionally. |
+| Ambience | 13 | Play AfterHours in stereo. Place mono hums and flickers at lights. Trigger a distant cart or furniture drag occasionally. Play LightBankOff each time a bank of main lights shuts off during lights out. |
 | Player | 21 | Choose from five steps per gait. Use the breathing loops and gasps for stamina changes. Fade out the heartbeat after danger passes. |
 | Employee | 16 | Spatialize the patrol and chase steps, spoken lines, notice cue and grab. Time GrabRush before CatchImpact. |
 | PA | 4 | Play one announcement at a time through a distant speaker. Each file includes its own chime and radio tail. |

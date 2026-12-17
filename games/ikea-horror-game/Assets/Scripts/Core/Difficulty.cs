@@ -32,6 +32,17 @@ namespace InfiniteStore
             new DifficultyStage(8, 5.5f, 9f, 15f),
         };
 
+        // How many times the hunt has got harder so far: 0 before 1:00, 4 from 8:00 on.
+        public static int StepsPassed(float survivalSeconds)
+        {
+            int n = 0;
+            for (int i = 0; i < StageEnds.Length; i++)
+                if (survivalSeconds >= StageEnds[i]) n++;
+            return n;
+        }
+
+        public static int StepCount => StageEnds.Length;
+
         public static DifficultyStage Evaluate(float survivalSeconds)
         {
             for (int i = 0; i < StageEnds.Length; i++)

@@ -17,6 +17,7 @@ using Unity.Scripting.LifecycleManagement;
 //  - one combined mesh + prefab per store model (one renderer instead of 8-60 per piece)
 //  - environment materials, the furniture catalog, the employee agent prefab, a post-processing profile
 //  - the audio library (clips from Assets/Audio, which are copied from asset/music/)
+//  - lights out: the main ceiling lights glow (Fixture_Lit) until StoreLights switches their bank off
 //  - Assets/Scenes/Store.unity, set as the first scene in the build
 [NoAutoStaticsCleanup]
 public static class StoreSceneBuilder
@@ -109,7 +110,7 @@ public static class StoreSceneBuilder
     sealed class Materials
     {
         public Material[] Floors, Rugs, Accents;
-        public Material Ceiling, Partition, FixtureDark;
+        public Material Ceiling, Partition, FixtureDark, FixtureLit;
     }
 
     static Materials BuildMaterials()
@@ -133,7 +134,13 @@ public static class StoreSceneBuilder
             Ceiling = Mat("Ceiling", new Color(0.16f, 0.16f, 0.17f), 0.1f),
             Partition = Mat("Partition", new Color(0.42f, 0.44f, 0.46f), 0.2f),
             FixtureDark = Mat("Fixture_Dark", new Color(0.36f, 0.38f, 0.38f), 0.5f),
+            FixtureLit = Mat("Fixture_Lit", new Color(0.95f, 0.96f, 0.94f), 0.5f),
         };
+        // A main light that is on (lights out): bright enough to bloom, but casts no real light.
+        m.FixtureLit.SetColor("_EmissionColor", new Color(1f, 0.98f, 0.92f) * 2.2f);
+        m.FixtureLit.EnableKeyword("_EMISSION");
+        m.FixtureLit.globalIlluminationFlags = MaterialGlobalIlluminationFlags.None;
+        EditorUtility.SetDirty(m.FixtureLit);
 
         var accents = new List<Material>();
         var accentNamesSeen = new HashSet<string>();
@@ -184,10 +191,11 @@ public static class StoreSceneBuilder
         foreach (var spec in Specs)
         {
             var replace = new Dictionary<string, Material>();
-            if (spec.Id == FurnitureId.CeilingLight) replace["Frosted glass"] = mats.FixtureDark;
+            if (spec.Id == FurnitureId.CeilingLight) replace["Frosted glass"] = mats.FixtureLit; // built on; goes dark in lights out
 
             string prefabName = spec.Id == FurnitureId.CeilingLightLit ? "Ceiling Light Emergency" : spec.Model.Substring(3);
-            var prefab = CombinedPrefab(spec, prefabName, replace, out var accentSlots);
+            var darkGlass = spec.Id == FurnitureId.CeilingLight ? mats.FixtureDark : null;
+            var prefab = CombinedPrefab(spec, prefabName, replace, darkGlass, out var accentSlots);
             entries[(int)spec.Id] = new FurnitureEntry { id = spec.Id, prefab = prefab, accentSlots = spec.Recolor ? accentSlots : new int[0] };
         }
 
@@ -203,7 +211,7 @@ public static class StoreSceneBuilder
         return catalog;
     }
 
-    static GameObject CombinedPrefab(ModelSpec spec, string prefabName, Dictionary<string, Material> replace, out int[] accentSlots)
+    static GameObject CombinedPrefab(ModelSpec spec, string prefabName, Dictionary<string, Material> replace, Material darkGlass, out int[] accentSlots)
     {
         var source = AssetDatabase.LoadAssetAtPath<GameObject>($"{ModelDir}/{spec.Model}.fbx");
         var instance = Object.Instantiate(source);
@@ -270,6 +278,7 @@ public static class StoreSceneBuilder
             box.size = mesh.bounds.size;
         }
         if (spec.Id == FurnitureId.CeilingLightLit) AddEmergencyLight(root);
+        if (darkGlass != null) AddCeilingFixture(root, renderer, order.FindIndex(m => m.name == "Frosted glass"), darkGlass);
 
         string path = $"{PrefabDir}/{spec.Folder}/{prefabName}.prefab";
         var prefab = PrefabUtility.SaveAsPrefabAsset(root, path);
@@ -277,7 +286,7 @@ public static class StoreSceneBuilder
         return prefab;
     }
 
-    static void AddEmergencyLight(GameObject root)
+    static EmergencyLight AddEmergencyLight(GameObject root)
     {
         var lightGo = new GameObject("Emergency Light");
         lightGo.transform.SetParent(root.transform, false);
@@ -293,6 +302,21 @@ public static class StoreSceneBuilder
         var emergency = root.AddComponent<EmergencyLight>();
         var so = new SerializedObject(emergency);
         so.FindProperty("lightSource").objectReferenceValue = light;
+        so.ApplyModifiedPropertiesWithoutUndo();
+        return emergency;
+    }
+
+    // A main light: glows and works like an emergency light until StoreLights switches its bank off.
+    static void AddCeilingFixture(GameObject root, MeshRenderer renderer, int glassSlot, Material darkGlass)
+    {
+        if (glassSlot < 0) Debug.LogError("Infinite Store: the ceiling light has no 'Frosted glass' material to light up.");
+        var power = AddEmergencyLight(root);
+        var fixture = root.AddComponent<CeilingFixture>();
+        var so = new SerializedObject(fixture);
+        so.FindProperty("meshRenderer").objectReferenceValue = renderer;
+        so.FindProperty("glassSlot").intValue = glassSlot;
+        so.FindProperty("darkGlass").objectReferenceValue = darkGlass;
+        so.FindProperty("power").objectReferenceValue = power;
         so.ApplyModifiedPropertiesWithoutUndo();
     }
 
@@ -390,6 +414,7 @@ public static class StoreSceneBuilder
         lib.afterHoursLoop = Clip("Ambience/AfterHours_Loop");
         lib.fluorescentLoops = Clips("Ambience", "Fluorescent_");
         lib.starterFlickers = Clips("Ambience", "StarterFlicker_");
+        lib.lightBankOff = Clip("SFX/LightBankOff");
         lib.distantNoises = Clips("Ambience", "CartRattle_").Concat(Clips("Ambience", "FurnitureDrag_")).ToArray();
         lib.announcements = Clips("Ambience/PA", "");
 
@@ -565,10 +590,13 @@ public static class StoreSceneBuilder
         var baker = storeGo.AddComponent<NavMeshBaker>();
         var director = storeGo.AddComponent<EmployeeDirector>();
         var budget = storeGo.AddComponent<LightBudget>();
+        var storeLights = storeGo.AddComponent<StoreLights>();
         SetRefs(store, ("catalog", catalog), ("player", player.transform));
         SetRefs(baker, ("store", store));
         SetRefs(director, ("employeePrefab", employee), ("player", controller), ("store", store), ("navMesh", baker));
         SetRefs(budget, ("player", player.transform));
+        SetRefs(storeLights, ("game", manager));
+        SetRefs(manager, ("lights", storeLights));
         SetRefs(gameAudio, ("library", audioLibrary), ("game", manager), ("director", director));
 
         var volumeGo = new GameObject("Global Volume");

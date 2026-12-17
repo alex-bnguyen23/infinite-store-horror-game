@@ -4,8 +4,9 @@ using Unity.Scripting.LifecycleManagement;
 
 namespace InfiniteStore
 {
-    // A ceiling fixture on emergency power. Its glow is always visible; LightBudget decides
-    // whether its real light is on (only the nearest few at once).
+    // A ceiling fixture that casts real light: an emergency light, or a main light while its bank is on
+    // (CeilingFixture disables this component when lights out switches the bank off).
+    // Its glow is always visible; LightBudget decides whether its real light is on (only the nearest few at once).
     [DisallowMultipleComponent]
     [AutoStaticsCleanup]
     public sealed partial class EmergencyLight : MonoBehaviour
@@ -71,6 +72,7 @@ namespace InfiniteStore
         void OnDisable()
         {
             All.Remove(this);
+            lightSource.enabled = false;
             hum.Stop();
         }
 

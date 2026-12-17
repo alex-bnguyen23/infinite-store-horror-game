@@ -19,6 +19,8 @@ namespace InfiniteStore
         public AudioClip afterHoursLoop;
         public AudioClip[] fluorescentLoops;
         public AudioClip[] starterFlickers;
+        [Tooltip("A bank of main lights switching off during lights out.")]
+        public AudioClip lightBankOff;
         [Tooltip("Distant carts and furniture drags, triggered now and then somewhere in the dark.")]
         public AudioClip[] distantNoises;
         public AudioClip[] announcements;

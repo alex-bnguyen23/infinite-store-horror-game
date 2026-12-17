@@ -25,6 +25,7 @@ MonoBehaviour:
   - {fileID: 8300000, guid: 0eedc3ad7e36f0a4c96f102833ab6d10, type: 3}
   - {fileID: 8300000, guid: 2f12f9ce24718a2439c0b3f838a88cee, type: 3}
   - {fileID: 8300000, guid: beb138704c22ebc419d2be645ce4cb22, type: 3}
+  lightBankOff: {fileID: 8300000, guid: 70ead685cd9e40239e252351a0bf40ee, type: 3}
   distantNoises:
   - {fileID: 8300000, guid: 8edbb2917bb07d44fa020e604910113e, type: 3}
   - {fileID: 8300000, guid: 62d587b14df77b04ab0aea3300ae6811, type: 3}

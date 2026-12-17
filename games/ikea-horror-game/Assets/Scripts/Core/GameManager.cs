@@ -23,6 +23,8 @@ namespace InfiniteStore
 
         [SerializeField] PlayerController player;
         [SerializeField] Camera playerCamera;
+        [Tooltip("Lights out: the fog is pale while the main lights are on.")]
+        [SerializeField] StoreLights lights;
         [Tooltip("0 = new random seed every run.")]
         [SerializeField] int fixedSeed;
 
@@ -113,13 +115,15 @@ namespace InfiniteStore
         {
             RenderSettings.fog = true;
             RenderSettings.fogMode = FogMode.Linear;
-            RenderSettings.fogColor = fogColor;
+            // fogColor is the dark store; lights out moves from the lit fog to it.
+            Color color = lights != null ? Color.Lerp(fogColor, lights.LitFogColor, lights.Level) : fogColor;
+            RenderSettings.fogColor = color;
             RenderSettings.fogStartDistance = fogStart;
             RenderSettings.fogEndDistance = VisibleDistance + 1f;
             if (playerCamera != null)
             {
                 playerCamera.farClipPlane = VisibleDistance + 1.5f;
-                playerCamera.backgroundColor = fogColor;
+                playerCamera.backgroundColor = color;
             }
         }
 
