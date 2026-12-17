@@ -87,7 +87,7 @@ For comparison, the player walks at 3 m/s, crouches at 1.5 m/s and sprints at 6 
 
 | Rule | Status |
 | --- | --- |
-| **If an employee catches you, you die** and the run ends (game over). An employee catches you when it gets within **1.2 m** of you (arm's reach). | Decided |
+| **If an employee catches you, you die** and the run ends (game over). An employee catches you when it gets within **0.8 m** of you. It then lunges in to about 0.5 m, right in your face. | Decided |
 | No health bar and no second chances: one catch means death. | Decided |
 | The view stays first-person through the catch: the employee grabs you, the camera snaps to its blank face, then it cuts to black. There is no third-person shot of your body. | Decided |
 | After the cut to black, the **death screen** fades in as a crumpled store receipt (see below). | Decided |

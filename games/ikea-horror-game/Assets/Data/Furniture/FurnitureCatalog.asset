@@ -1,0 +1,99 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 40310ce93cfdc2c4fb41e46584ac3956, type: 3}
+  m_Name: FurnitureCatalog
+  m_EditorClassIdentifier: Assembly-CSharp::InfiniteStore.FurnitureCatalog
+  entries:
+  - id: 0
+    prefab: {fileID: 6537375060066954886, guid: 4e65ba38349199d4794f6e669e14f7a6, type: 3}
+    accentSlots: 000000000100000002000000i
+  - id: 1
+    prefab: {fileID: 7204232526595897076, guid: 4ddeebd8316815c45bdb3e9fb02b2515, type: 3}
+    accentSlots: 
+  - id: 2
+    prefab: {fileID: 1639786918242834117, guid: 282bcd838608a614cad60d3274249f75, type: 3}
+    accentSlots: 
+  - id: 3
+    prefab: {fileID: 9055338708282903197, guid: bf7fe736ed81b804f98ad623d0ca7885, type: 3}
+    accentSlots: 01000000i
+  - id: 4
+    prefab: {fileID: 7495189964638492654, guid: 03492ed69b36d5a459e17f513b3795b8, type: 3}
+    accentSlots: 03000000040000000500000007000000i
+  - id: 5
+    prefab: {fileID: 203580653967458882, guid: 71238014e7f24be44adf16b5d9445186, type: 3}
+    accentSlots: 00000000040000000500000006000000i
+  - id: 6
+    prefab: {fileID: 3239469403674280076, guid: 9d20b73ad590f014da51c7c8488f7590, type: 3}
+    accentSlots: 03000000i
+  - id: 7
+    prefab: {fileID: 1025222843598421559, guid: 6aa9bf9b4086fed4ab9e77c8e28cc2a0, type: 3}
+    accentSlots: 01000000i
+  - id: 8
+    prefab: {fileID: 174696618096329170, guid: 844177bee735f3f409bc549b58e80904, type: 3}
+    accentSlots: 01000000i
+  - id: 9
+    prefab: {fileID: 7754339288299171966, guid: 5e8a0c67a6f615f438238710575ce284, type: 3}
+    accentSlots: 0100000003000000i
+  - id: 10
+    prefab: {fileID: 1759846955380547163, guid: 0882e72599382824e9ed8321a7ea43b4, type: 3}
+    accentSlots: 0200000003000000i
+  - id: 11
+    prefab: {fileID: 66835375634761282, guid: 45c82a78ae6057543aeba923b01bafbf, type: 3}
+    accentSlots: 
+  - id: 12
+    prefab: {fileID: 5587108424752788242, guid: 89a91b2b5ce6db640bc13cc628ab3f6b, type: 3}
+    accentSlots: 
+  - id: 13
+    prefab: {fileID: 7747208031939622042, guid: c5725d9adf8a4bf488d12248355af848, type: 3}
+    accentSlots: 02000000i
+  - id: 14
+    prefab: {fileID: 8839330566757770538, guid: 283674fa9a57e1845b553a1516d5800f, type: 3}
+    accentSlots: 
+  - id: 15
+    prefab: {fileID: 3747443531002170381, guid: dd862f915ae22c64c9ff5a9071f861d2, type: 3}
+    accentSlots: 
+  - id: 16
+    prefab: {fileID: 3725600537085899061, guid: 003243419b66a1448be3641414748e5f, type: 3}
+    accentSlots: 
+  - id: 17
+    prefab: {fileID: 5349356571621168675, guid: eeaff32dc66f40c428b406a07f9ab766, type: 3}
+    accentSlots: 
+  - id: 18
+    prefab: {fileID: 8601321646443099629, guid: b8145f8183617e844971be5f83be19d5, type: 3}
+    accentSlots: 
+  - id: 19
+    prefab: {fileID: 3993440904538223593, guid: fa6d8ad18cd8efc49a24cb839293e340, type: 3}
+    accentSlots: 
+  floorSlab: {fileID: 4404775182263218285, guid: fcc96dd6202e002428b674c728723c24, type: 3}
+  ceilingSlab: {fileID: 1754465641303598281, guid: cb5fea490ead65e47b4abbde31dd2ccf, type: 3}
+  rug: {fileID: 6811711372137191056, guid: 743dc79ebef7c204f82134e7bb25f679, type: 3}
+  partition: {fileID: 2337803166476736212, guid: f045608e1a614994b9196edc5f7ef049, type: 3}
+  floorMaterials:
+  - {fileID: 2100000, guid: a591dc938c7a263439924d9e01842e25, type: 2}
+  - {fileID: 2100000, guid: 0e644788518946e4b89d678a4af6855f, type: 2}
+  - {fileID: 2100000, guid: 77d82f3bf5857da41b7c69a8acf71bb0, type: 2}
+  rugMaterials:
+  - {fileID: 2100000, guid: 28df07afb5c38774a876ab4b3efc1fb4, type: 2}
+  - {fileID: 2100000, guid: 10a3884749f274d4ebf6117e733622d2, type: 2}
+  - {fileID: 2100000, guid: 554febe114ea67b42a54e92491b39d90, type: 2}
+  - {fileID: 2100000, guid: 3529eda629d1809459f40741416e03d4, type: 2}
+  - {fileID: 2100000, guid: c8f5e54f724e1a845b3a10089c2fdc09, type: 2}
+  accentMaterials:
+  - {fileID: -9219946366029196127, guid: 4d7b93a91bc0de14eaa4082e4d424fca, type: 3}
+  - {fileID: 7151511450294736034, guid: 4d7b93a91bc0de14eaa4082e4d424fca, type: 3}
+  - {fileID: 4544614639078315466, guid: 4d7b93a91bc0de14eaa4082e4d424fca, type: 3}
+  - {fileID: -90529073217795360, guid: 6a08bb4cd8054934888ba5418d94b0a1, type: 3}
+  - {fileID: 2100000, guid: 66d3708bac29de241a34cff3e68d8e8c, type: 2}
+  - {fileID: 2100000, guid: e3d22131753697d4e8267147d6cf1f5e, type: 2}
+  - {fileID: 2100000, guid: f723a8d6dd019574e8fc2143905fff7a, type: 2}
+  - {fileID: 2100000, guid: 91d75eb30302709438aeaa40cf5b592f, type: 2}
+  - {fileID: 2100000, guid: fd22d52bef582134f89e92ece9d7fbe0, type: 2}
