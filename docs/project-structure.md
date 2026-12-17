@@ -22,12 +22,12 @@ Assets/
 ├── Scripts/
 │   ├── Core/            # Game manager, bootstrap, game state, events
 │   ├── Player/          # First-person controller, camera look, stamina
-│   ├── Rooms/           # Room template component, doorways, room bounds
+│   ├── Rooms/           # Room template component, room bounds
 │   ├── Generation/      # Infinite grid, chunk loading/unloading, seeded RNG
 │   ├── Furniture/       # Furniture placement, spawn points, randomization
 │   ├── Enemy/           # Employee AI: patrol, perception, chase, attack
-│   ├── Interaction/     # Raycast interaction, doors, pickups
-│   ├── Lighting/        # Flashlight, flickering lights, light culling
+│   ├── Interaction/     # Not used in the MVP (no tools, pickups or hiding)
+│   ├── Lighting/        # Player light radius, flickering lights, light culling
 │   ├── Audio/           # Ambience, footsteps, enemy audio cues
 │   ├── UI/              # HUD, pause menu, death screen
 │   ├── Data/            # ScriptableObject types (RoomTemplateData, FurnitureData)
@@ -41,7 +41,7 @@ Assets/
 │   │   ├── Bedroom/     # Bed, nightstand, wardrobe, dresser
 │   │   ├── Kitchen/     # Counters, sink, stove, fridge, dining set
 │   │   └── Shared/      # Lamps, rugs, shelves, signage used in every room
-│   ├── Player/          # Player rig with camera and flashlight
+│   ├── Player/          # Player rig with camera and light
 │   ├── Enemy/           # Faceless employee
 │   ├── Lighting/        # Ceiling fluorescent panels, light fixtures
 │   └── UI/              # HUD and menu prefabs
@@ -49,7 +49,7 @@ Assets/
 ├── Models/              # Imported meshes (.glb / .fbx), exported from Blender
 │   ├── Furniture/
 │   ├── Characters/      # Player, employee
-│   └── Environment/     # Walls, floors, ceilings, doorframes
+│   └── Environment/     # Floors, ceilings, pillars, partitions
 │
 ├── Materials/           # URP Lit materials
 │   ├── Environment/
@@ -67,7 +67,7 @@ Assets/
 │
 ├── Audio/
 │   ├── Music/           # Background tension tracks
-│   ├── SFX/             # Footsteps, doors, flashlight click, enemy sounds
+│   ├── SFX/             # Footsteps, enemy sounds
 │   └── Ambience/        # Store hum, PA announcements, fluorescent buzz
 │
 ├── Data/                # ScriptableObject asset instances

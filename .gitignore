@@ -15,3 +15,4 @@ desktop.ini
 # Node (also covered by web/.gitignore)
 node_modules/
 
+/blender/

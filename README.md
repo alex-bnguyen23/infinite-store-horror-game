@@ -9,7 +9,7 @@ A first-person horror game inspired by SCP-3008, set inside an endless furniture
 - Randomized furniture placement.
 - Dynamic chunk loading and unloading.
 - Enemy AI and chase mechanics.
-- Flashlight, horror lighting and atmospheric sounds.
+- A small light around the player, horror lighting and atmospheric sounds.
 - Interactive 3D website.
 
 ## Planned Tech Stack
