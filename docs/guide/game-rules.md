@@ -68,8 +68,8 @@ Every step up in difficulty comes with a bank of lights going out, so you can se
 
 | Time survived | Employees in play | Employee chase speed | Your visible distance | Employee sight range | Status |
 | --- | --- | --- | --- | --- | --- |
-| 0:00–1:00 | 2 | 4.0 m/s | 12 m | 12 m | Decided |
-| 1:00–3:00 | 4 | 4.5 m/s | 11 m | 13 m | Decided |
+| 0:00–1:00 | 2 | 3.5 m/s | 12 m | 12 m | Decided |
+| 1:00–3:00 | 4 | 4.0 m/s | 11 m | 13 m | Decided |
 | 3:00–5:00 | 6 | 5.0 m/s | 10 m | 14 m | Decided |
 | 5:00–8:00 | 8 | 5.5 m/s | 9 m | 15 m | Decided |
 | 8:00 and later | One more every 30 s, up to 12 | 6.0 m/s | 8 m | 16 m | Decided |

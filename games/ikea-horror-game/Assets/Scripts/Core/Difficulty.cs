@@ -26,8 +26,8 @@ namespace InfiniteStore
         static readonly float[] StageEnds = { 60f, 180f, 300f, 480f };
         static readonly DifficultyStage[] Stages =
         {
-            new DifficultyStage(2, 4.0f, 12f, 12f),
-            new DifficultyStage(4, 4.5f, 11f, 13f),
+            new DifficultyStage(2, 3.5f, 12f, 12f),
+            new DifficultyStage(4, 4.0f, 11f, 13f),
             new DifficultyStage(6, 5.0f, 10f, 14f),
             new DifficultyStage(8, 5.5f, 9f, 15f),
         };
