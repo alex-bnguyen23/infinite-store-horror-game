@@ -7,7 +7,7 @@ Claude Code reads this file through `CLAUDE.md`. Keep shared rules here.
 
 **Infinite Store**: a single-player, low-poly, first-person horror game set in an endless furniture store full of hostile, faceless employees (inspired by SCP-3008). It has no backend and no database. See [README.md](README.md) for features and MVP goals.
 
-The MVP needs three modular room templates (**living room, bedroom, kitchen**), each with doorways on all four sides so the rooms tile into an infinite grid. The rooms are filled with randomized low-poly furniture. Chunks load and unload around the player.
+The MVP needs three modular room templates (**living room, bedroom, kitchen**). Rooms have **no walls and no doors** (only short freestanding decorative wall panels): the store is one open floor, and any room type can sit next to any other in an infinite grid. Each room is marked by its floor material, rug, ceiling lights and furniture grouping. Pillars and tall furniture break sightlines. Distance **fog** hides everything beyond a short range. Showrooms are 12 m grid cells: those within 2 cells of the player stay loaded (past the fog and the employees' sight range), and a cell unloads once it is more than 3 cells away. The rooms are filled with randomized low-poly furniture. The store is always closed and dark: there is no exit, and the player's goal is to keep running and survive as long as possible while hostile employees hunt them. There is no day/night cycle. Game rules: [docs/guide/game-rules.md](docs/guide/game-rules.md).
 
 ## Layout
 
@@ -44,7 +44,7 @@ skills-lock.json          Pinned skill versions. Commit it.
 - `Library/`, `Temp/`, `Logs/`, `UserSettings/`, `*.csproj` and `*.slnx` are generated and ignored. Never edit or commit them.
 - The Editor is often open on this project (`Temp/UnityLockfile` exists). Batch-mode runs (`Unity.exe -batchmode -projectPath ...`) fail while it is open, so ask the user before relying on them.
 - Unity editor path: `C:\Program Files\Unity\Hub\Editor\6000.7.0f1\Editor\Unity.exe`.
-- Style: low-poly, flat-shaded, dim fluorescent lighting. Performance matters because rooms spawn endlessly: pool objects, avoid per-frame allocations, and keep the realtime light count low.
+- Style: low-poly, flat-shaded, dim fluorescent lighting, distance fog. Use URP's built-in distance fog with a matching camera far clip, not volumetric fog (too expensive for WebGL). Performance matters because rooms spawn endlessly: pool objects, avoid per-frame allocations, and keep the realtime light count low.
 
 ## Website: `web/`
 
