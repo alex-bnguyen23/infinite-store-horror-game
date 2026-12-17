@@ -11,17 +11,20 @@ namespace InfiniteStore
     {
         public const float PatrolSpeed = 1.5f;
         public const float InvestigateSpeed = 2.5f;
-        public const float CatchRange = 0.8f;
+        public const float CatchRange = 1.2f;
         public const float LoseSightSeconds = 3f;
         public const float SearchSeconds = 10f;
         public const float NoticeSeconds = 0.4f;
         public const float EyeHeight = 1.95f;
+        public const float NoticeTurnSpeed = 140f;
         // How close the employee ends up in your face during the catch (the catch itself still starts at CatchRange).
         public const float GrabDistance = 0.5f;
 
         enum State { Idle, Patrol, Notice, Chase, Investigate, Search, Catch }
 
         [SerializeField] float viewAngle = 120f;
+        [Tooltip("Vision cone while chasing. Wide enough to keep you in view on a straight run, narrow enough that cutting around a corner or tall furniture breaks sight.")]
+        [SerializeField] float chaseViewAngle = 160f;
         [SerializeField] LayerMask sightBlockers = 1; // Default: floor, furniture, pillars, partitions
 
         NavMeshAgent agent;
@@ -35,6 +38,9 @@ namespace InfiniteStore
         float nextPerception;
         float nextRepath;
         bool canSee;
+        // True while searching after a chase: it combs the spot it last saw you and ignores footsteps,
+        // so it can't follow you by sound to your current position once it has lost you.
+        bool searchingLastSeen;
         Vector3 catchStart;
 
         public bool IsHunting => state == State.Notice || state == State.Chase || state == State.Catch;
@@ -61,6 +67,7 @@ namespace InfiniteStore
             agent.Warp(position);
             agent.isStopped = false;
             nextPerception = Time.time + Random.Range(0f, 0.1f);
+            canSee = false;
             Enter(State.Idle);
             stateTimer = Random.Range(0.5f, 2f);
         }
@@ -68,6 +75,14 @@ namespace InfiniteStore
         void Update()
         {
             var gm = GameManager.Instance;
+            // Head snaps onto you while it can see you or is hunting you, then eases back when it loses you.
+            // Out of sight during a chase it stares at where it last saw you, never through walls at where you are now.
+            if (player != null && anim != null)
+            {
+                bool trackLive = canSee || state == State.Notice || state == State.Catch;
+                Vector3 lookAt = trackLive ? player.EyePosition : lastSeenPosition + Vector3.up * 1.6f;
+                anim.SetLookTarget(lookAt, trackLive || state == State.Chase);
+            }
             if (player == null || !agent.enabled || !agent.isOnNavMesh) return;
 
             if (state == State.Catch || gm == null || gm.State != RunState.Running)
@@ -84,7 +99,7 @@ namespace InfiniteStore
             if (Time.time >= nextPerception)
             {
                 nextPerception = Time.time + 0.1f;
-                canSee = CanSeePlayer(stage.SightRange, IsHunting ? 220f : viewAngle);
+                canSee = CanSeePlayer(stage.SightRange, IsHunting ? chaseViewAngle : viewAngle);
                 if (canSee)
                 {
                     lastSeenTime = Time.time;
@@ -106,7 +121,8 @@ namespace InfiniteStore
                     break;
 
                 case State.Notice:
-                    FacePlayer();
+                    // The head snaps onto you first (EnemyAnimation); the body follows more slowly.
+                    FacePlayer(NoticeTurnSpeed);
                     if (stateTimer <= 0f) Enter(State.Chase);
                     break;
 
@@ -126,6 +142,7 @@ namespace InfiniteStore
                     {
                         searchCentre = lastSeenPosition;
                         Enter(State.Search);
+                        searchingLastSeen = true;
                     }
                     break;
 
@@ -142,7 +159,7 @@ namespace InfiniteStore
 
                 case State.Search:
                     if (canSee) { Enter(State.Notice); break; }
-                    if (heard) { searchCentre = player.transform.position; Enter(State.Investigate); break; }
+                    if (heard && !searchingLastSeen) { searchCentre = player.transform.position; Enter(State.Investigate); break; }
                     if (stateTimer <= 0f) { Enter(State.Patrol); break; }
                     if (Arrived() && Time.time >= nextRepath)
                     {
@@ -159,6 +176,7 @@ namespace InfiniteStore
         {
             state = next;
             nextRepath = 0f;
+            searchingLastSeen = false;
             switch (next)
             {
                 case State.Idle:
@@ -197,7 +215,7 @@ namespace InfiniteStore
             // Hand the body over to the death sequence so it can lunge in close.
             agent.enabled = false;
             catchStart = transform.position;
-            FacePlayer();
+            FacePlayer(720f);
             if (anim != null) anim.PlayCatch();
         }
 
@@ -243,12 +261,12 @@ namespace InfiniteStore
             }
         }
 
-        void FacePlayer()
+        void FacePlayer(float degreesPerSecond)
         {
             Vector3 d = player.transform.position - transform.position;
             d.y = 0f;
             if (d.sqrMagnitude > 0.001f)
-                transform.rotation = Quaternion.RotateTowards(transform.rotation, Quaternion.LookRotation(d), 720f * Time.deltaTime);
+                transform.rotation = Quaternion.RotateTowards(transform.rotation, Quaternion.LookRotation(d), degreesPerSecond * Time.deltaTime);
         }
 
         void UpdateAnimation()

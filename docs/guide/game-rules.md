@@ -74,7 +74,7 @@ For comparison, the player walks at 3 m/s, crouches at 1.5 m/s and sprints at 6 
 | They hunt by **sight** (a vision cone, blocked by pillars and furniture) and by **sound** (sprinting can be heard up to **15 m** away, walking up to **4 m**, and crouching up to **1.5 m**, so an employee only hears you crouch when it is almost on top of you). | Decided |
 | At the start of a run, an employee can only see as far as the fog lets you see. If you can't see it, it can't see you. | Decided |
 | **Employee sight grows over time.** As the fog thickens your view shrinks, but theirs keeps growing, so late in a run they can spot you before you see them. | Decided |
-| Once an employee spots you, it chases you until it loses sight of you for **3 seconds**. It then searches where it last saw you for about **10 seconds** before it goes back to patrolling. | Decided |
+| Once an employee spots you, it chases you until it loses sight of you for **3 seconds**. While chasing, its vision cone widens from 120° to **160°**, so breaking line of sight around a pillar or tall furniture still works. It then searches where it last saw you for about **10 seconds** before it goes back to patrolling. During that search it ignores your footsteps and only spots you by sight, so it can't follow you by sound. | Decided |
 | New employees keep spawning out in the fog, so staying in one place for long gets dangerous. | Decided |
 | **The number of employees is capped** so the game doesn't lag. There are never more active employees than the cap (12 in the difficulty table), however long you survive. | Decided |
 | Employees come from a **pool** that is created once when the run starts. Spawning reuses a pooled employee, and nothing is created or destroyed during play. | Decided |
@@ -87,7 +87,7 @@ For comparison, the player walks at 3 m/s, crouches at 1.5 m/s and sprints at 6 
 
 | Rule | Status |
 | --- | --- |
-| **If an employee catches you, you die** and the run ends (game over). An employee catches you when it gets within **0.8 m** of you. It then lunges in to about 0.5 m, right in your face. | Decided |
+| **If an employee catches you, you die** and the run ends (game over). An employee catches you when it gets within **1.2 m** of you (arm's reach). It then lunges in to about 0.5 m, right in your face. | Decided |
 | No health bar and no second chances: one catch means death. | Decided |
 | The view stays first-person through the catch: the employee grabs you, the camera snaps to its blank face, then it cuts to black. There is no third-person shot of your body. | Decided |
 | After the cut to black, the **death screen** fades in as a crumpled store receipt (see below). | Decided |
